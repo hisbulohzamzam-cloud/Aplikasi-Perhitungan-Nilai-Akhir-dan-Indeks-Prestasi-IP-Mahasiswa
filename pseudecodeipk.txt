@@ -1,0 +1,129 @@
+Program HitungNilaiDanIP
+kamus
+    namaMhs, nim, namaMatkul, nilaiHuruf, predikat, ulang: string
+    jumlahMatkul, sks, totalSKS, sksMaksimal, matkulTidakLulus, i: integer
+    nilaiTugas, nilaiUTS, nilaiUAS, nilaiAkhir, bobotNilai, totalMutu, ips: real
+    isLulus: boolean
+algoritma
+    ulang <- "y"
+    while ulang == "y" or ulang == "Y" do
+        output("Masukkan Nama Mahasiswa: ")
+        input(namaMhs)
+        output("Masukkan NIM Mahasiswa: ")
+        input(nim)
+        
+        output("Masukkan Jumlah Mata Kuliah: ")
+        input(jumlahMatkul)
+        while jumlahMatkul <= 0 do
+            output("Error: Jumlah mata kuliah harus lebih dari 0. Masukkan lagi: ")
+            input(jumlahMatkul)
+        endwhile
+
+        totalSKS <- 0
+        totalMutu <- 0.0
+        matkulTidakLulus <- 0
+
+        for i <- 1 to jumlahMatkul do
+            output("Data Mata Kuliah ke-", i)
+            input(namaMatkul)
+            
+            input(sks)
+            while sks <= 0 do
+                output("Error: SKS harus lebih dari 0. Masukkan lagi: ")
+                input(sks)
+            endwhile
+
+            input(nilaiTugas)
+            while nilaiTugas < 0 or nilaiTugas > 100 do
+                output("Error: Nilai harus 0-100. Masukkan nilai Tugas: ")
+                input(nilaiTugas)
+            endwhile
+
+            input(nilaiUTS)
+            while nilaiUTS < 0 or nilaiUTS > 100 do
+                output("Error: Nilai harus 0-100. Masukkan nilai UTS: ")
+                input(nilaiUTS)
+            endwhile
+
+            input(nilaiUAS)
+            while nilaiUAS < 0 or nilaiUAS > 100 do
+                output("Error: Nilai harus 0-100. Masukkan nilai UAS: ")
+                input(nilaiUAS)
+            endwhile
+
+            nilaiAkhir <- (0.30 * nilaiTugas) + (0.35 * nilaiUTS) + (0.35 * nilaiUAS)
+
+            if nilaiAkhir >= 80 then
+                nilaiHuruf <- "A"
+                bobotNilai <- 4.0
+                isLulus <- true
+            else if nilaiAkhir >= 70 then
+                nilaiHuruf <- "AB"
+                bobotNilai <- 3.5
+                isLulus <- true
+            else if nilaiAkhir >= 65 then
+                nilaiHuruf <- "B"
+                bobotNilai <- 3.0
+                isLulus <- true
+            else if nilaiAkhir >= 60 then
+                nilaiHuruf <- "BC"
+                bobotNilai <- 2.5
+                isLulus <- true
+            else if nilaiAkhir >= 50 then
+                nilaiHuruf <- "C"
+                bobotNilai <- 2.0
+                isLulus <- true
+            else if nilaiAkhir >= 40 then
+                nilaiHuruf <- "D"
+                bobotNilai <- 1.0
+                isLulus <- false
+            else
+                nilaiHuruf <- "E"
+                bobotNilai <- 0.0
+                isLulus <- false
+            endif
+
+            totalSKS <- totalSKS + sks
+            totalMutu <- totalMutu + (sks * bobotNilai)
+
+            output("Nilai Akhir: ", nilaiAkhir, " | Grade: ", nilaiHuruf)
+            if isLulus == false then
+                output("Status: TIDAK LULUS (Wajib Mengulang)")
+                matkulTidakLulus <- matkulTidakLulus + 1
+            else
+                output("Status: LULUS")
+            endif
+        endfor
+
+        ips <- totalMutu / totalSKS
+
+        if ips >= 3.00 then
+            sksMaksimal <- 24
+            if ips >= 3.50 then
+                predikat <- "Sangat Memuaskan (Kandidat Cum Laude)"
+            else
+                predikat <- "Memuaskan"
+            endif
+        else if ips >= 2.50 then
+            sksMaksimal <- 21
+            predikat <- "Baik"
+        else if ips >= 2.00 then
+            sksMaksimal <- 18
+            predikat <- "Cukup"
+        else
+            sksMaksimal <- 15
+            predikat <- "Kurang (Perlu Bimbingan Akademik)"
+        endif
+
+        output("=== KARTU HASIL STUDI (KHS) ===")
+        output("Nama / NIM : ", namaMhs, " / ", nim)
+        output("Total SKS  : ", totalSKS)
+        output("IPS        : ", ips)
+        output("Predikat   : ", predikat)
+        output("Maks SKS Semester Depan: ", sksMaksimal)
+
+        output("Hitung mahasiswa lain? (y/n): ")
+        input(ulang)
+    endwhile
+    output("Program Selesai.")
+endprogram
